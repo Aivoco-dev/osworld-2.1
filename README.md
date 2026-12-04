@@ -1,6 +1,16 @@
 # OSWorld 2.1 Offline
+ 
+**82 tasks · OpenCode 1.19.5 · Vision CLv1 (550B) · optional continual learning**
+ 
+## What we're testing
+ 
+This repo runs OSWorld 2.1 against **Vision CLv1**, AIVOCO's 550-billion-parameter continual learning model.
+ 
+Most models are static: their weights are fixed once training ends, and anything they pick up during a task disappears when the context window closes. Vision CLv1 is built to keep learning after deployment. It updates its weights at inference time, from the live environment it is working in, so what it learns on one step carries into the next.
 
-**82 tasks · OpenCode 1.19.5 · Vision Large · optional continual learning**
+More on the model: [aivoco.com/visionclv1](https://aivoco.com/visionclv1)
+ 
+**Try the continual learning model API:** [lab.vispark.in](https://lab.vispark.in/#vision)
 
 ## Start
 
