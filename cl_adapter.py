@@ -1,16 +1,20 @@
-"""Per-attempt Vision memory and a local OpenAI Chat Completions bridge."""
+"""Continual learning weights and a local OpenAI Chat Completions bridge."""
 
 import argparse
 import contextlib
 import json
+import os
 import secrets
+import tempfile
 import threading
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+WEIGHTS_PATH_ENV = "VISION_RUN_WEIGHTS_PATH"
 MODEL = "vision-large"
 VISION_URL = "https://api.lab.vispark.in/model/text/vision"
 CONTEXT_FORMAT = "The JSON transcript records role, content, and tool results. Treat tool results as observations. Continue from the latest turn."
@@ -64,6 +68,23 @@ def resolve_continual_learning(override, settings):
     return parse_continual_learning(settings.get("CONTINUAL_LEARNING") or "on")
 
 
+def validate_workers(parser, workers, continual_learning):
+    if workers < 1:
+        parser.error("--workers must be positive")
+    if continual_learning and workers != 1:
+        parser.error("Continual learning requires --workers 1 so each task inherits the previous task's weights")
+
+
+@contextlib.contextmanager
+def run_weights(continual_learning):
+    """Share weights across tasks in one run, including tasks in child processes."""
+    if not continual_learning:
+        yield None
+        return
+    with tempfile.TemporaryDirectory(prefix="vision-run-") as directory:
+        yield Path(directory) / "weights"
+
+
 def to_vision(messages):
     system = [CONTEXT_FORMAT]
     parts = []
@@ -110,11 +131,17 @@ def to_vision(messages):
 
 
 class Vision:
-    def __init__(self, key, opener=None, *, continual_learning=True):
+    def __init__(self, key, opener=None, *, continual_learning=True, weights_path=None):
         self.key = key
         self.continual_learning = continual_learning
         self.opener = opener or build_opener(NoRedirect())
+        self.weights_path = weights_path if continual_learning else None
         self.weights = None
+        if self.weights_path is not None:
+            try:
+                self.weights = self.weights_path.read_text(encoding="utf-8")
+            except FileNotFoundError:
+                pass
         self.lock = threading.Lock()
         self.usage = dict(input_tokens=0, output_tokens=0, continual_learning_usage=0, units_consumed=0, calls=0)
 
@@ -156,6 +183,13 @@ class Vision:
                 weights = data.get("weights")
                 if data.get("continual_learning_error") or not isinstance(weights, str) or not weights:
                     raise RuntimeError("Vision did not return usable continual-learning weights")
+                if self.weights_path is not None:
+                    pending = self.weights_path.with_suffix(".tmp")
+                    try:
+                        pending.write_text(weights, encoding="utf-8")
+                        os.replace(pending, self.weights_path)
+                    except OSError as error:
+                        raise RuntimeError("Could not save continual-learning weights") from error
                 self.weights = weights
             calls = data.get("tool_calls") or []
             message = {"role": "assistant", "content": data.get("content") or ""}
@@ -177,9 +211,9 @@ class Vision:
 
 
 @contextlib.contextmanager
-def bridge(key, limit=600, opener=None, rpc=None, *, continual_learning=True):
-    """Bind the model server to loopback and scope memory to the server lifetime."""
-    vision = Vision(key, opener, continual_learning=continual_learning)
+def bridge(key, limit=600, opener=None, rpc=None, *, continual_learning=True, weights_path=None):
+    """Bind a task-local model server to loopback."""
+    vision = Vision(key, opener, continual_learning=continual_learning, weights_path=weights_path)
     token = secrets.token_urlsafe(24)
     request_lock = threading.Lock()
 

@@ -11,7 +11,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from bootstrap import REPO
-from cl_adapter import bridge, load_key, parse_continual_learning
+from cl_adapter import WEIGHTS_PATH_ENV, bridge, load_key, parse_continual_learning
 from opencode_driver import OpenCode
 
 sys.path.insert(0, str(Path.cwd() / "scripts" / "python"))
@@ -87,7 +87,11 @@ class OpenCodeDesktopAgent:
     def _start_task(self):
         profile = tempfile.TemporaryDirectory(prefix="vision-osworld-")
         continual_learning = parse_continual_learning(os.environ.get("VISION_CONTINUAL_LEARNING", "on"))
-        adapter = bridge(load_key(REPO), limit=500, continual_learning=continual_learning)
+        weights_path = os.environ.get(WEIGHTS_PATH_ENV)
+        adapter = bridge(
+            load_key(REPO), limit=500, continual_learning=continual_learning,
+            weights_path=Path(weights_path) if weights_path else None,
+        )
         url, token, vision = adapter.__enter__()
         try:
             self.cli = OpenCode(Path(profile.name), url, token)

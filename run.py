@@ -6,7 +6,10 @@ import subprocess
 import sys
 
 from bootstrap import REPO, ensure_env, require_tools, checkout, result_directory
-from cl_adapter import load_key, read_env, add_continual_learning_argument, resolve_continual_learning
+from cl_adapter import (
+    WEIGHTS_PATH_ENV, add_continual_learning_argument, load_key, read_env,
+    resolve_continual_learning, run_weights, validate_workers,
+)
 from opencode_driver import OPENCODE_VERSION, prepare_opencode
 
 URL = "https://github.com/xlang-ai/OSWorld-V2"
@@ -32,8 +35,11 @@ def main():
     if len(set(tasks)) != 82:
         raise RuntimeError("Expected the 82-task OSWorld offline manifest")
     selected = args.task or tasks
-    if args.workers < 1 or len(set(selected)) != len(selected) or not set(selected) <= set(tasks):
-        parser.error("Use positive workers and IDs from tasks.json")
+    validate_workers(parser, args.workers, continual_learning and not args.prepare)
+    if not set(selected) <= set(tasks):
+        parser.error("Use task IDs from tasks.json")
+    if not continual_learning and len(set(selected)) != len(selected):
+        parser.error("Revisiting a task requires --continual-learning")
     if args.provider not in ("docker", "aws"):
         parser.error("OSWORLD_PROVIDER must be docker or aws")
     if args.plan:
@@ -78,27 +84,43 @@ def main():
         revision=REVISION, provider=args.provider, opencode_version=OPENCODE_VERSION, max_steps=500,
     )
     env["VISION_CONTINUAL_LEARNING"] = "on" if continual_learning else "off"
-    env["VISION_OSWORLD_USAGE_DIR"] = str(output / "vision-usage")
-    task_map = output / "tasks.json"
-    task_map.write_text(json.dumps({"offline": selected}, indent=2))
-    uv("run", "--no-sync", "python", str(REPO / "osworld_runner.py"),
-       "--model", "vision-large-cl", "--provider_name", args.provider, "--action_space", "pyautogui",
-       "--headless", "--max_steps", "500", "--num_envs", str(args.workers),
-       "--test_all_meta_path", str(task_map), "--result_dir", str(output))
-    scores = {}
-    result_root = output / "pyautogui" / "screenshot" / "vision-large-cl" / "offline"
-    for task in selected:
+    env.pop(WEIGHTS_PATH_ENV, None)
+
+    def run_tasks(task_ids, attempt_output):
+        attempt_output.mkdir(parents=True, exist_ok=True)
+        env["VISION_OSWORLD_USAGE_DIR"] = str(attempt_output / "vision-usage")
+        task_map = attempt_output / "tasks.json"
+        task_map.write_text(json.dumps({"offline": task_ids}, indent=2))
+        uv("run", "--no-sync", "python", str(REPO / "osworld_runner.py"),
+           "--model", "vision-large-cl", "--provider_name", args.provider, "--action_space", "pyautogui",
+           "--headless", "--max_steps", "500", "--num_envs", str(args.workers),
+           "--test_all_meta_path", str(task_map), "--result_dir", str(attempt_output))
+
+    def read_score(task, attempt_output):
+        result_root = attempt_output / "pyautogui" / "screenshot" / "vision-large-cl" / "offline"
         try:
             score = float((result_root / task / "result.txt").read_text())
         except (OSError, ValueError):
-            continue
-        if math.isfinite(score):
-            scores[task] = score
+            return None
+        return score if math.isfinite(score) else None
+
+    if continual_learning:
+        outcomes = []
+        with run_weights(continual_learning) as weights_path:
+            env[WEIGHTS_PATH_ENV] = str(weights_path)
+            for index, task in enumerate(selected, 1):
+                attempt_output = output / "attempts" / f"{index:03d}"
+                run_tasks([task], attempt_output)
+                outcomes.append(read_score(task, attempt_output))
+    else:
+        run_tasks(selected, output)
+        outcomes = [read_score(task, output) for task in selected]
+    scores = [score for score in outcomes if score is not None]
     summary = {
         "planned": len(selected), "graded": len(scores),
-        "ungraded": [task for task in selected if task not in scores],
-        "mean_partial_credit": sum(scores.values()) / len(selected),
-        "strict_pass_rate": sum(score == 1.0 for score in scores.values()) / len(selected),
+        "ungraded": [task for task, score in zip(selected, outcomes) if score is None],
+        "mean_partial_credit": sum(scores) / len(selected),
+        "strict_pass_rate": sum(score == 1.0 for score in scores) / len(selected),
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
