@@ -1,0 +1,16 @@
+2026-11-29 00:24:00 INFO resetting environment for 088
+2026-11-29 00:25:09 INFO virtual display ready at 1920x1080
+2026-11-29 00:25:59 INFO step 1: pyautogui.doubleClick(322, 282)
+2026-11-29 00:26:39 INFO step 2: pyautogui.click(576, 159)
+2026-11-29 00:27:22 INFO step 3: pyautogui.hotkey('Control', 'Shift', 'Down')
+2026-11-29 00:27:59 INFO step 4: pyautogui.click(1344, 97)
+2026-11-29 00:28:39 INFO step 5: pyautogui.click(1459, 410)
+2026-11-29 00:29:15 INFO step 6: pyautogui.click(1459, 453)
+2026-11-29 00:30:02 INFO step 7: pyautogui.click(1344, 410)
+2026-11-29 00:30:51 INFO step 8: pyautogui.hotkey('Control', 'End')
+2026-11-29 00:31:36 INFO step 9: pyautogui.press('Down')
+2026-11-29 00:32:18 INFO step 10: pyautogui.click(576, 540)
+2026-11-29 00:33:01 INFO step 11: DONE
+2026-11-29 00:35:04 INFO running the offline evaluator for 088
+2026-11-29 00:35:04 INFO evaluator score 0.0
+2026-11-29 00:35:19 INFO environment closed

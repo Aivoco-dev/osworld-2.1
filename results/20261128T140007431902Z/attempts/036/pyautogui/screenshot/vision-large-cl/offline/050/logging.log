@@ -1,0 +1,12 @@
+2026-11-28 19:29:59 INFO resetting environment for 050
+2026-11-28 19:31:31 INFO virtual display ready at 1920x1080
+2026-11-28 19:32:41 INFO step 1: pyautogui.click(88, 507)
+2026-11-28 19:33:38 INFO step 2: pyautogui.write('ls -1 ~/Desktop/exports/\n')
+2026-11-28 19:34:36 INFO step 3: pyautogui.write('head -1 ~/Desktop/exports/*.csv | sort -u\n')
+2026-11-28 19:35:50 INFO step 4: pyautogui.write('cd ~/Desktop/exports && (head -1 part_01.csv; for f in part_*.csv; do tail -n +2 "$f"; done) > ../exports_all.csv\n')
+2026-11-28 19:36:54 INFO step 5: pyautogui.write('cd .. && echo $(( $(wc -l < exports_all.csv) - 1 )) > exports_count.txt && cat exports_count.txt\n')
+2026-11-28 19:38:03 INFO step 6: pyautogui.write("grep -c '^date,sku,qty' exports_all.csv\n")
+2026-11-28 19:39:08 INFO step 7: DONE
+2026-11-28 19:41:23 INFO running the offline evaluator for 050
+2026-11-28 19:41:23 INFO evaluator score 1.0
+2026-11-28 19:41:40 INFO environment closed

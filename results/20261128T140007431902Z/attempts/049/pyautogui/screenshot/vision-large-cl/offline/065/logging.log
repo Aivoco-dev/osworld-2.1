@@ -1,0 +1,11 @@
+2026-11-28 21:31:49 INFO resetting environment for 065
+2026-11-28 21:32:48 INFO virtual display ready at 1920x1080
+2026-11-28 21:33:23 INFO step 1: pyautogui.click(88, 507)
+2026-11-28 21:34:11 INFO step 2: pyautogui.write('ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=nw=1 ~/Desktop/promo.mov\n')
+2026-11-28 21:35:02 INFO step 3: pyautogui.write('ffmpeg -i ~/Desktop/promo.mov -vf scale=1920:-2 -c:v libx264 -crf 23 -preset medium -c:a aac -b:a 160k ~/Desktop/promo_1080p.mp4\n')
+2026-11-28 21:35:43 INFO step 4: pyautogui.write('ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name -of default=nw=1 ~/Desktop/promo_1080p.mp4\n')
+2026-11-28 21:36:29 INFO step 5: pyautogui.write("ls -lh ~/Desktop/promo.mov ~/Desktop/promo_1080p.mp4 | awk '{print $5, $9}'\n")
+2026-11-28 21:37:13 INFO step 6: DONE
+2026-11-28 21:38:34 INFO running the offline evaluator for 065
+2026-11-28 21:38:34 INFO evaluator score 1.0
+2026-11-28 21:38:57 INFO environment closed

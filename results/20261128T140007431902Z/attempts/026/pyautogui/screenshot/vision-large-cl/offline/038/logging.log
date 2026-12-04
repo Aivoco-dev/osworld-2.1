@@ -1,0 +1,26 @@
+2026-11-28 17:54:33 INFO resetting environment for 038
+2026-11-28 17:55:04 INFO virtual display ready at 1920x1080
+2026-11-28 17:55:29 INFO step 1: pyautogui.doubleClick(322, 282)
+2026-11-28 17:55:54 INFO step 2: pyautogui.click(384, 159)
+2026-11-28 17:56:23 INFO step 3: pyautogui.hotkey('Control', 'Shift', 'End')
+2026-11-28 17:56:47 INFO step 4: pyautogui.click(1344, 97)
+2026-11-28 17:57:11 INFO step 5: pyautogui.click(1459, 324)
+2026-11-28 17:57:34 INFO step 6: pyautogui.click(768, 324)
+2026-11-28 17:57:56 INFO step 7: pyautogui.click(768, 432)
+2026-11-28 17:58:17 INFO step 8: pyautogui.click(768, 540)
+2026-11-28 17:58:42 INFO step 9: pyautogui.click(1459, 604)
+2026-11-28 17:59:05 INFO step 10: pyautogui.click(1344, 324)
+2026-11-28 17:59:30 INFO step 11: pyautogui.write('Pivot')
+2026-11-28 17:59:53 INFO step 12: pyautogui.press('Return')
+2026-11-28 18:00:17 INFO step 13: pyautogui.click(1919, 691)
+2026-11-28 18:00:42 INFO step 14: pyautogui.click(1459, 97)
+2026-11-28 18:01:08 INFO step 15: pyautogui.click(1574, 280)
+2026-11-28 18:01:35 INFO step 16: pyautogui.click(288, 1015)
+2026-11-28 18:02:02 INFO step 17: pyautogui.write('Pivot')
+2026-11-28 18:02:28 INFO step 18: pyautogui.press('Return')
+2026-11-28 18:02:55 INFO step 19: pyautogui.hotkey('Control', 's')
+2026-11-28 18:03:21 INFO step 20: pyautogui.press('Return')
+2026-11-28 18:03:44 INFO step 21: DONE
+2026-11-28 18:04:31 INFO running the offline evaluator for 038
+2026-11-28 18:04:31 INFO evaluator score 1.0
+2026-11-28 18:04:40 INFO environment closed

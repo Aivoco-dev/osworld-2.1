@@ -1,0 +1,13 @@
+2026-11-28 19:51:33 INFO resetting environment for 052
+2026-11-28 19:52:06 INFO virtual display ready at 1920x1080
+2026-11-28 19:52:39 INFO step 1: pyautogui.doubleClick(322, 282)
+2026-11-28 19:53:08 INFO step 2: pyautogui.scroll(-2, x=1152, y=540)
+2026-11-28 19:53:41 INFO step 3: pyautogui.doubleClick(322, 282)
+2026-11-28 19:54:11 INFO step 4: pyautogui.doubleClick(1344, 540)
+2026-11-28 19:54:37 INFO step 5: pyautogui.click(1152, 97)
+2026-11-28 19:55:01 INFO step 6: pyautogui.click(1267, 367)
+2026-11-28 19:55:27 INFO step 7: pyautogui.click(1459, 453)
+2026-11-28 19:55:53 INFO step 8: DONE
+2026-11-28 19:57:12 INFO running the offline evaluator for 052
+2026-11-28 19:57:12 INFO evaluator score 0.0
+2026-11-28 19:57:23 INFO environment closed

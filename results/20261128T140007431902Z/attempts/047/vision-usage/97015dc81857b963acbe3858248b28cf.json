@@ -1,0 +1,8 @@
+{
+  "input_tokens": 688946,
+  "output_tokens": 452,
+  "continual_learning_usage": 712049,
+  "units_consumed": 1978.51,
+  "calls": 6,
+  "continual_learning": true
+}

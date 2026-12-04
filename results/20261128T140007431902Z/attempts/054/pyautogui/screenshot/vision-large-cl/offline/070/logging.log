@@ -1,0 +1,12 @@
+2026-11-28 22:24:04 INFO resetting environment for 070
+2026-11-28 22:25:36 INFO virtual display ready at 1920x1080
+2026-11-28 22:26:33 INFO step 1: pyautogui.doubleClick(322, 282)
+2026-11-28 22:27:23 INFO step 2: pyautogui.press('Page_Down')
+2026-11-28 22:28:14 INFO step 3: pyautogui.click(576, 97)
+2026-11-28 22:29:14 INFO step 4: pyautogui.click(691, 237)
+2026-11-28 22:30:14 INFO step 5: pyautogui.click(1344, 864)
+2026-11-28 22:31:28 INFO step 6: pyautogui.write('Cover the setup checklist before the demo.\nExercise 1 takes 15 minutes with a break after.\nLeave 10 minutes for questions and the survey link.')
+2026-11-28 22:32:12 INFO step 7: DONE
+2026-11-28 22:34:52 INFO running the offline evaluator for 070
+2026-11-28 22:34:52 INFO evaluator score 0.0
+2026-11-28 22:35:14 INFO environment closed

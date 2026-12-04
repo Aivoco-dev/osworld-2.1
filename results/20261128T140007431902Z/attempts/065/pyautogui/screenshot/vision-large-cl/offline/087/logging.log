@@ -1,0 +1,17 @@
+2026-11-29 00:11:00 INFO resetting environment for 087
+2026-11-29 00:12:22 INFO virtual display ready at 1920x1080
+2026-11-29 00:13:17 INFO step 1: pyautogui.doubleClick(322, 282)
+2026-11-29 00:13:39 WARNING Invalid desktop action batch: Coordinates must be integers from 0 to 1000
+2026-11-29 00:14:36 INFO step 2: pyautogui.hotkey('Control', 't')
+2026-11-29 00:15:32 INFO step 3: pyautogui.write('00:01:30')
+2026-11-29 00:16:14 INFO step 4: pyautogui.press('Return')
+2026-11-29 00:17:02 INFO step 5: pyautogui.press('space')
+2026-11-29 00:17:58 INFO step 6: pyautogui.click(576, 64)
+2026-11-29 00:18:41 INFO step 7: pyautogui.click(691, 259)
+2026-11-29 00:19:37 INFO step 8: pyautogui.write('/home/oai/Desktop/demo_frame.png')
+2026-11-29 00:20:20 INFO step 9: pyautogui.press('Return')
+2026-11-29 00:21:02 INFO step 10: pyautogui.click(134, 151)
+2026-11-29 00:21:52 INFO step 11: DONE
+2026-11-29 00:23:10 INFO running the offline evaluator for 087
+2026-11-29 00:23:10 INFO evaluator score 1.0
+2026-11-29 00:23:26 INFO environment closed

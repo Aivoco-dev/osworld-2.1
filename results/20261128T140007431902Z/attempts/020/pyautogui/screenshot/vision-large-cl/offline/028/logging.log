@@ -1,0 +1,36 @@
+2026-11-28 16:58:51 INFO resetting environment for 028
+2026-11-28 16:59:01 INFO virtual display ready at 1920x1080
+2026-11-28 16:59:09 INFO step 1: pyautogui.click(88, 432)
+2026-11-28 16:59:17 INFO step 2: pyautogui.click(768, 324)
+2026-11-28 16:59:25 INFO step 3: pyautogui.click(1919, 756)
+2026-11-28 16:59:36 INFO step 4: pyautogui.doubleClick(1344, 324)
+2026-11-28 16:59:43 INFO step 5: pyautogui.write('Aurora 1.0')
+2026-11-28 16:59:50 INFO step 6: pyautogui.click(1344, 453)
+2026-11-28 16:59:58 INFO step 7: pyautogui.write('Launch review, 12 December 2026')
+2026-11-28 17:00:07 INFO step 8: pyautogui.hotkey('Control', 'm')
+2026-11-28 17:00:15 INFO step 9: pyautogui.doubleClick(1344, 324)
+2026-11-28 17:00:23 INFO step 10: pyautogui.write('The problem')
+2026-11-28 17:00:32 INFO step 11: pyautogui.click(1344, 453)
+2026-11-28 17:00:42 INFO step 12: pyautogui.write('Manual reconciliation takes 3 days\nErrors cost 2% of revenue\nNo audit trail')
+2026-11-28 17:00:52 INFO step 13: pyautogui.hotkey('Control', 'm')
+2026-11-28 17:01:00 INFO step 14: pyautogui.click(576, 97)
+2026-11-28 17:01:09 INFO step 15: pyautogui.click(652, 194)
+2026-11-28 17:01:19 INFO step 16: pyautogui.doubleClick(960, 324)
+2026-11-28 17:01:27 INFO step 17: pyautogui.write('What Aurora does')
+2026-11-28 17:01:36 INFO step 18: pyautogui.click(768, 540)
+2026-11-28 17:01:46 INFO step 19: pyautogui.write('Reconciles overnight\nFlags anomalies\nKeeps an audit trail')
+2026-11-28 17:01:55 INFO step 20: pyautogui.click(1919, 540)
+2026-11-28 17:02:03 INFO step 21: pyautogui.write('Ships in 6 weeks\nNo migration needed\nPriced per volume')
+2026-11-28 17:02:11 INFO step 22: pyautogui.hotkey('Control', 'm')
+2026-11-28 17:02:20 INFO step 23: pyautogui.doubleClick(1344, 324)
+2026-11-28 17:02:30 INFO step 24: pyautogui.write('Thank you')
+2026-11-28 17:02:37 INFO step 25: pyautogui.click(1344, 453)
+2026-11-28 17:02:47 INFO step 26: pyautogui.write('launch@northwind.co | +91 80 4000 1234')
+2026-11-28 17:02:56 INFO step 27: pyautogui.hotkey('Control', 's')
+2026-11-28 17:03:04 INFO step 28: pyautogui.write('/home/oai/Desktop/launch.odp')
+2026-11-28 17:03:14 INFO step 29: pyautogui.press('Return')
+2026-11-28 17:03:22 INFO step 30: pyautogui.click(1459, 604)
+2026-11-28 17:03:32 INFO step 31: DONE
+2026-11-28 17:03:54 INFO running the offline evaluator for 028
+2026-11-28 17:03:54 INFO evaluator score 1.0
+2026-11-28 17:03:59 INFO environment closed

@@ -1,0 +1,13 @@
+2026-11-29 00:35:52 INFO resetting environment for 089
+2026-11-29 00:36:26 INFO virtual display ready at 1920x1080
+2026-11-29 00:36:53 INFO step 1: pyautogui.click(88, 432)
+2026-11-29 00:37:26 INFO step 2: pyautogui.write('Annual Report 2026')
+2026-11-29 00:37:58 INFO step 3: pyautogui.hotkey('Control', 'a')
+2026-11-29 00:38:31 INFO step 4: pyautogui.hotkey('Control', 'e')
+2026-11-29 00:39:08 INFO step 5: pyautogui.hotkey('Control', '1')
+2026-11-29 00:39:42 INFO step 6: pyautogui.press('End')
+2026-11-29 00:40:17 INFO step 7: pyautogui.click(576, 97)
+2026-11-29 00:40:45 INFO step 8: DONE
+2026-11-29 00:42:03 INFO running the offline evaluator for 089
+2026-11-29 00:42:03 INFO evaluator score 0.0
+2026-11-29 00:42:17 INFO environment closed
